@@ -3611,3 +3611,23 @@ a {
         transform: rotate(360deg);
     }
 }
+
+#bio table td {
+  vertical-align: top;
+}
+
+.typewriter {
+  font-family: "Courier New", Courier, monospace;
+  white-space: nowrap;
+  display: inline-block;
+}
+.typewriter .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 6px;
+  animation: tw-blink 0.9s steps(1) infinite;
+  vertical-align: middle;
+}
+@keyframes tw-blink { 50% { opacity: 0 } }

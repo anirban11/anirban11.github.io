@@ -157,3 +157,95 @@
 		});
 
 })(jQuery);
+
+(function(){
+  const fullLine = 'Assistant Professor, Ashoka University.';
+  const linkText = 'Ashoka University.';
+  const linkUrl = 'https://www.ashoka.edu.in/';
+  const typeWriter = function() {
+    const el = document.getElementById('typewriter');
+    if (!el) return;
+
+    let progress = 0;
+    let isComplete = false;
+    let phase = 0;
+    const prefix = 'Assistant Professor, ';
+    const suffix = 'Ashoka University.';
+    const fullTypedLine = prefix + suffix;
+
+    function render(){
+      const textSpan = document.createElement('span');
+      textSpan.textContent = fullTypedLine.slice(0, progress);
+
+      el.innerHTML = '';
+
+      if (isComplete) {
+        const content = document.createElement('span');
+        const prefixNode = document.createTextNode(prefix);
+        const link = document.createElement('a');
+        link.href = linkUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = linkText;
+
+        content.appendChild(prefixNode);
+        content.appendChild(link);
+        el.appendChild(content);
+      } else {
+        el.appendChild(textSpan);
+      }
+
+      if (!isComplete) {
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        el.appendChild(cursor);
+      }
+    }
+
+    function typeStep(){
+      if (phase === 0) {
+        if (progress < prefix.length) {
+          progress += 1;
+          render();
+          setTimeout(typeStep, 70);
+          return;
+        }
+
+        phase = 1;
+        render();
+        setTimeout(() => {
+          phase = 2;
+          typeStep();
+        }, 1000);
+        return;
+      }
+
+      if (phase === 2) {
+        if (progress < fullTypedLine.length) {
+          progress += 1;
+          render();
+          setTimeout(typeStep, 70);
+          return;
+        }
+
+        isComplete = true;
+        render();
+        setTimeout(() => {
+          progress = 0;
+          isComplete = false;
+          phase = 0;
+          render();
+          typeStep();
+        }, 2000);
+      }
+    }
+
+    render();
+    typeStep();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', typeWriter);
+  } else {
+    typeWriter();
+  }
+})();
